@@ -1,0 +1,31 @@
+application:
+  name: just-crane-gitea
+  pods:
+    - name: app
+      image: "# filled by pipeline"
+      path: /
+      servicePorts:
+        - 3000
+        - 22
+      vars:
+        - key: USER
+          value: git
+        - key: GITEA_CUSTOM
+          value: /data/gitea
+        - key: PORT
+          value: "3000"
+        - key: HOSTNAME
+          value: "0.0.0.0"
+        - key: DB_TYPE
+          value: postgres
+        - key: DB_HOST
+          value: postgres.pod:5432
+    - name: postgres
+      image: mirror.gcr.io/library/postgres:16-alpine
+      vars:
+        - key: POSTGRES_DB
+          value: gitea
+        - key: POSTGRES_USER
+          value: gitea
+        - key: POSTGRES_PASSWORD
+          value: gitea_password
